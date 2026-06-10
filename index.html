@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>PUBG SECRET ROOM — справочник и гайд</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🗝️</text></svg>">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: black;
+            font-family: 'Segoe UI', system-ui, 'Roboto', sans-serif;
+            display: flex;
+            justify-content: center;
+            padding: 30px 20px;
+        }
+
+        .app {
+            max-width: 1300px;
+            width: 100%;
+            background: #0c0c0c;
+            border-radius: 36px;
+            box-shadow: 0 0 0 1px #ffd70040;
+        }
+
+        .main {
+            padding: 28px 32px;
+        }
+
+        .logo-area {
+            text-align: center;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px dashed #ffd70040;
+        }
+
+        .logo {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: #1a1a1a;
+            padding: 8px 24px;
+            border-radius: 60px;
+            box-shadow: 0 0 12px rgba(255, 215, 0, 0.3);
+        }
+
+        .logo-icon {
+            font-size: 2.5rem;
+            filter: drop-shadow(0 0 4px #FFD700);
+        }
+
+        .logo-text {
+            font-size: 1.6rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            background: linear-gradient(135deg, #FFD700, #ffb347);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .logo-sub {
+            font-size: 0.8rem;
+            color: #FFD700aa;
+            letter-spacing: 2px;
+            margin-top: 4px;
+        }
+
+        .title {
+            color: #FFD700;
+            font-size: 3rem;
+            text-align: center;
+            border-bottom: 2px solid #FFD700;
+            margin-bottom: 30px;
+            margin-top: 10px;
+        }
+
+        .buttons {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+
+        button {
+            background: #FFD700;
+            border: none;
+            padding: 12px 24px;
+            font-weight: bold;
+            border-radius: 60px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            background: #ffea80;
+            transform: scale(1.02);
+        }
+
+        .content {
+            background: #111;
+            border-radius: 28px;
+            padding: 24px;
+            min-height: 550px;
+            color: white;
+        }
+
+        .map-name {
+            color: #FFD700;
+            font-size: 2rem;
+            margin-bottom: 20px;
+            border-left: 6px solid #FFD700;
+            padding-left: 20px;
+        }
+
+        .map-img {
+            width: 100%;
+            border-radius: 24px;
+            margin: 15px 0;
+            border: 1px solid #333;
+        }
+
+        .keys-info {
+            background: #1a1a1a;
+            padding: 20px;
+            border-left: 8px solid #FFD700;
+            margin-top: 20px;
+            border-radius: 16px;
+            line-height: 1.5;
+        }
+
+        .guide-section {
+            margin-bottom: 35px;
+        }
+
+        .guide-section h2 {
+            color: #FFD700;
+            font-size: 2rem;
+            margin: 25px 0 15px 0;
+            border-left: 5px solid #FFD700;
+            padding-left: 20px;
+        }
+
+        .guide-section h3 {
+            color: #FFD700;
+            font-size: 1.5rem;
+            margin: 20px 0 10px 0;
+        }
+
+        .guide-section h4 {
+            color: #ffcc33;
+            font-size: 1.2rem;
+            margin: 15px 0 8px 0;
+        }
+
+        .guide-section p {
+            margin: 10px 0;
+            line-height: 1.6;
+        }
+
+        .guide-section ul, .guide-section ol {
+            margin: 10px 0 15px 30px;
+        }
+
+        .guide-img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 20px;
+            margin: 15px 0;
+            border: 1px solid #ffd70040;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+        }
+
+        .img-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+            margin: 20px 0;
+        }
+
+        .weapon-card {
+            background: #1a1a1a;
+            border-radius: 20px;
+            padding: 15px;
+            margin: 20px 0;
+            border: 1px solid #ffd70030;
+        }
+
+        .news-card {
+            background: #1a1a1a;
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 25px;
+            border: 1px solid #ffd70030;
+        }
+
+        .contact-link {
+            display: inline-block;
+            background: #FFD700;
+            color: black;
+            text-decoration: none;
+            padding: 8px 20px;
+            border-radius: 40px;
+            font-weight: bold;
+            margin-top: 8px;
+        }
+
+        .footer {
+            background: #030303;
+            text-align: center;
+            padding: 14px;
+            border-top: 1px solid #ffd70030;
+            color: white;
+        }
+
+        .version {
+            color: #FFD700;
+            background: #222;
+            padding: 4px 14px;
+            border-radius: 40px;
+            display: inline-block;
+        }
+
+        @media (max-width: 700px) {
+            button { padding: 8px 14px; font-size: 0.8rem; }
+            .map-name { font-size: 1.5rem; }
+            .logo-text { font-size: 1.2rem; }
+            .title { font-size: 2rem; }
+            .guide-section h2 { font-size: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="app">
+    <div class="main">
+        <div class="logo-area">
+            <div class="logo">
+                <div class="logo-icon">🏚️</div>
+                <div>
+                    <div class="logo-text">PUBG SECRET ROOM</div>
+                    <div class="logo-sub">hidden bunkers & key locations</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="title">PUBG MAPS</div>
+
+        <div class="buttons">
+            <button id="guideBtn">📖 РУКОВОДСТВО ДЛЯ НОВИЧКОВ</button>
+            <button data-map="erangel">ERANGEL</button>
+            <button data-map="vikendi">VIKENDI</button>
+            <button data-map="paramo">PARAMO</button>
+            <button data-map="deston">DESTON</button>
+            <button data-map="taego">TAEGO</button>
+            <button id="newsBtn">📰 NEWS & CONTACTS</button>
+            <button id="optimizationBtn">⚙️ ОПТИМИЗАЦИЯ</button>
+        </div>
+
+        <div id="infoArea" class="content">
+            <div style="text-align:center; padding:80px; color:#aaa;">Выберите раздел</div>
+        </div>
+    </div>
+    <div class="footer"><span class="version">ВЕРСИЯ 67.0</span></div>
+</div>
+
+<script>
+// ---------- ДАННЫЕ КАРТ (без изменений) ----------
+const maps = {
+    erangel: {
+        name: "ERANGEL",
+        img: "https://avatars.dzeninfra.ru/get-zen_doc/271828/pub_67e247bc369bab3ba19baa82_67e27fe71304611da9065896/scale_1200",
+        text: `<h3>🏚️ Потайные подвалы на Эрангель</h3><p>Тайные подвалы под досками с крестом. Открываются выстрелом или гранатой. Внутри: гранаты, аптечки, маскхалат, броня 3 уровня, редкое оружие (MK14). Ключи чаще в Георгополе, Розоке, на военной базе.</p>`
+    },
+    vikendi: {
+        name: "VIKENDI",
+        img: "https://avatars.dzeninfra.ru/get-zen_doc/271828/pub_67e247bc369bab3ba19baa82_67e263436cc2d25427079d16/scale_1200",
+        text: `<h3>❄️ Бункеры Викенди</h3><p>С ключом внутри: 3 оружия, броня 3 уровня, тепловизор (видит сквозь кусты), АВД. Ключи в обсерватории, космодроме, Трике, Кранике, Павилке.</p>`
+    },
+    paramo: {
+        name: "PARAMO",
+        img: "https://avatars.dzeninfra.ru/get-zen_doc/271828/pub_67e247bc369bab3ba19baa82_67e29a06473b8a0b750a514f/scale_1200",
+        text: `<h3>🔺 Секретные комнаты Парамо</h3><p>Чёрные пирамиды. Внутри предположительно маскхалат, редкое оружие, прицелы, шлем 3 уровня.</p>`
+    },
+    deston: {
+        name: "DESTON",
+        img: "https://avatars.dzeninfra.ru/get-zen_doc/271828/pub_67e247bc369bab3ba19baa82_67e2928dddf900560bb15237/scale_1200",
+        text: `<h3>🏙️ Секретные комнаты Дестон</h3><p>В Риптоне (нужен дрон) и в чёрных грузовиках. Лут как в аирдропе.</p>`
+    },
+    taego: {
+        name: "TAEGO",
+        img: "https://avatars.dzeninfra.ru/get-zen_doc/271828/pub_67e247bc369bab3ba19baa82_67e26f71369bab3ba1e14097/scale_1200",
+        text: `<h3>🏝️ Секретные комнаты Таего</h3><p>Внутри: гранаты, аптечки, АВД, броня 3 уровня, прицелы 4x-8x, спасательный шар. Ключи чаще в Go Dok и Ho San.</p>`
+    }
+};
+
+function showMap(mapId) {
+    const map = maps[mapId];
+    if (!map) return;
+    document.getElementById('infoArea').innerHTML = `
+        <div><div class="map-name">🗺️ ${map.name}</div>
+        <img class="map-img" src="${map.img}" onerror="this.src='https://placehold.co/1200x700/1a1a1a/FFD700?text=NO+IMAGE'">
+        <div class="keys-info">${map.text}</div></div>`;
+}
+
+function showNews() {
+    document.getElementById('infoArea').innerHTML = `
+        <div><h2 style="color:#FFD700;">📢 НОВОСТИ И КОНТАКТЫ</h2>
+        <div class="news-card"><h3>📱 Telegram-канал</h3><p><a href="https://t.me/RoomPubg26" target="_blank" class="contact-link">👉 @RoomPubg26</a></p></div>
+        <div class="news-card"><h3>📧 Связь с разработчиком</h3><a href="mailto:ryabda1904@gmail.com" class="contact-link">ryabda1904@gmail.com</a></div></div>`;
+}
+
+// ---------- ПОЛНОЕ РУКОВОДСТВО ДЛЯ НОВИЧКОВ (возвращено) ----------
+function showGuide() {
+    document.getElementById('infoArea').innerHTML = `
+        <div class="guide-section">
+            <h2>🎯 Как играть в PUBG как про</h2>
+            <p>Чтобы хорошо научиться играть, нужно настроить игру так, чтобы было комфортно и удобно. Вот лучшие киберспортивные настройки на 2026 год:</p>
+            <img class="guide-img" src="https://static.stavka.tv/static/bk/froala/02f/e8c/682e0cce53ea250b9ab44ef6696ea7d4ce.webp" alt="Настройки PUBG 2026">
+            <p>После того как настроили ПК, переходим к самой игре. Для того чтобы хорошо играть на уровне про, нужно научиться хорошо зажимать в ближнем бою с штурмовой винтовкой (ШВ). Потом, уже после того как научились более-менее стрелять в близи, пробуйте одевать иксовки (оптические прицелы) на ШВ и зажимать в даль, чтобы выносить противников, едущих в машине или мотоцикле. Для этого нам нужно тренировать зажим на полигоне. Самое важное, что решает, чтобы вы зажимали в точку на 100 метров, — это ваша чувствительность и DPI. Это вам уже нужно настраивать самому или можно взять сенсу какого-нибудь про-игрока и привыкнуть к ней.</p>
+            <p>Также на зажим в точку влияют обвесы, которые вы оденете на ШВ — у каждого свои параметры. Сейчас я вам поясню.</p>
+        </div>
+
+        <div class="guide-section">
+            <h2>📈 Почему обвесы решают? (коротко об имбе)</h2>
+            <p>В актуальной мете 2026 года обвесы — это единственный способ превратить рандомный разброс в контролируемый зажим. Без них ты просто отдаёшь фраги. 🔫💢</p>
+            <h3>Что они дают на практике:</h3>
+            <ul>
+                <li>📈 <strong>Контроль:</strong> срезают значительную часть горизонтальной и вертикальной отдачи.</li>
+                <li>🎯 <strong>Дистанция:</strong> позволяют уверенно зажимать на 100-150 метров даже с 4х-6х прицелами.</li>
+                <li>⚡ <strong>Скорость:</strong> существенно ускоряют вход в прицел (ADS), давая преимущество в доли секунды.</li>
+            </ul>
+            <div class="img-row">
+                <img class="guide-img" src="https://images.steamusercontent.com/ugc/11394458075639815341/D6757148A3E78134A1F781B867320E95F471F093/" alt="Без обвесов">
+                <img class="guide-img" src="https://images.steamusercontent.com/ugc/11513805151024494337/A451F112E5251F7EEB4CF5C70F65BC5185D77A76/" alt="С обвесами">
+            </div>
+        </div>
+
+        <div class="guide-section">
+            <h2>📉 Анатомия отдачи: вертикаль против горизонтали</h2>
+            <p>Чтобы пули летели в цель, ты должен знать своего врага в лицо. В PUBG есть два типа отдачи:</p>
+            <ul>
+                <li>🚀 <strong>Вертикальная отдача (вверх):</strong> ствол тянет в небо — ты тянешь мышку вниз. Тренируется до автоматизма.</li>
+                <li>↔️ <strong>Горизонтальная отдача (влево-вправо):</strong> главная проблема. Ствол рандомно дергается, и «заучить» невозможно.</li>
+            </ul>
+            <p><strong>Золотое правило:</strong> приоритет в обвесах всегда отдаём горизонтальной стабильности. 💎 Если пушка не гуляет влево-вправо, зажать в точку — дело техники. Вертикалку победишь рукой, а с рандомной горизонталкой помогут только правильные обвесы. 🏆😎</p>
+        </div>
+
+        <div class="guide-section">
+            <h2>🚀 ТОП-5 автоматов для зажима в точку (AR)</h2>
+            <div class="weapon-card">
+                <h4>🥇 ТОП-1: AUG — Король текущей меты</h4>
+                <p><strong>Сборка:</strong> Дульный тормоз + Наклонная рукоятка + Увеличенный быстрый магазин + 6x (скрученный до 3x).</p>
+                <img class="guide-img" src="https://images.steamusercontent.com/ugc/14389984500426804441/09A31C8886AC4065F028BC8AE0D47022B5D011E1/" alt="AUG сборка">
+            </div>
+            <div class="weapon-card">
+                <h4>🥈 ТОП-2: Beryl M762 — Ультимативная мощь</h4>
+                <p><strong>Сборка:</strong> Дульный тормоз + Вертикальная рукоятка + Увеличенный быстрый магазин.</p>
+                <img class="guide-img" src="https://images.steamusercontent.com/ugc/9826303433971884687/C354108683290F9E7EE0F946CA8F83333C541338/" alt="Beryl сборка">
+            </div>
+            <div class="weapon-card">
+                <h4>🥉 ТОП-3: ACE32 — Смертоносный баланс</h4>
+                <p><strong>Сборка:</strong> Дульный тормоз + Упорная рукоятка + Тяжёлый приклад + Увеличенный быстрый магазин.</p>
+                <img class="guide-img" src="https://images.steamusercontent.com/ugc/15130238372849255425/DF3D1D79DE692F323B36FD49F8B3D03347CBE66E/" alt="ACE32 сборка">
+            </div>
+            <div class="weapon-card">
+                <h4>🏅 ТОП-4: M416 — Верная классика</h4>
+                <p><strong>Сборка:</strong> Дульный тормоз + Уменьшенная рукоятка + Тяжёлый приклад.</p>
+                <img class="guide-img" src="https://images.steamusercontent.com/ugc/11181370230046423281/7AD25B20B8236DF2C7721A359689AC89DAA7CA16/" alt="M416 сборка">
+            </div>
+            <div class="weapon-card">
+                <h4>🏅 ТОП-5: SCAR-L — Рельса для спрея</h4>
+                <p><strong>Сборка:</strong> Дульный тормоз + Наклонная рукоятка.</p>
+                <img class="guide-img" src="https://images.steamusercontent.com/ugc/13403043781378207202/EC868A7FFB62BC87121BF8C93211D2A6F59F09DF/" alt="SCAR-L сборка">
+            </div>
+        </div>
+
+        <div class="guide-section">
+            <h2>🎯 ТОП-3 снайперских винтовок (DMR/SR)</h2>
+            <div class="weapon-card">
+                <h4>🥇 Mk12 — Абсолютная имба меты</h4>
+                <p><strong>Сборка:</strong> Дульный тормоз/Глушитель + Лёгкая рукоятка + увеличенный магазин + 6x/8x.</p>
+                <img class="guide-img" src="https://images.steamusercontent.com/ugc/10401405964189462967/3926F9582AB6108EB4E25182E20CB6BCD9B8DA84/" alt="Mk12 сборка">
+            </div>
+            <div class="weapon-card">
+                <h4>🥈 SLR — Убойная мощь 7.62</h4>
+                <p><strong>Сборка:</strong> Компенсатор + Подщёчная надставка + увеличенный магазин + 6x/4x.</p>
+                <img class="guide-img" src="https://images.steamusercontent.com/ugc/12596776043701691302/6187322C891B9D65ECDF930170E42C62BA0880D9/" alt="SLR сборка">
+            </div>
+            <div class="weapon-card">
+                <h4>🥉 Mini-14 — Скорострельный лазер</h4>
+                <p><strong>Сборка:</strong> Дульный тормоз + увеличенный магазин + 8x.</p>
+                <img class="guide-img" src="https://images.steamusercontent.com/ugc/16119518995733222388/F466CDF9D10014072A76AA3D05E2FDBCAECED598/" alt="Mini-14 сборка">
+            </div>
+        </div>
+
+        <div class="guide-section">
+            <h2>🤯 ТОП-3 болтовые снайперки (SR) — ваншот в голову</h2>
+            <div class="weapon-card">
+                <h4>🥇 M24 — Скорость и звон</h4>
+                <p><strong>Сборка:</strong> Глушитель + Подщёчная надставка + увеличенный магазин + 8x/6x.</p>
+                <img class="guide-img" src="https://images.steamusercontent.com/ugc/12947781864620161649/1E42D8B78A8275571AD232E441D85FFD925EC86F/" alt="M24 сборка">
+            </div>
+            <div class="weapon-card">
+                <h4>🥈 Kar98k — Легендарный урон</h4>
+                <p><strong>Сборка:</strong> Глушитель + Патронташ + 6x/8x.</p>
+                <img class="guide-img" src="https://images.steamusercontent.com/ugc/9292853265772323087/D636C0147250830EA19B297C4A12DB2938379476/" alt="Kar98k сборка">
+            </div>
+            <div class="weapon-card">
+                <h4>🎯 Mosin-Nagant — Стабильный близнец Kar98k</h4>
+                <p><strong>Сборка:</strong> Глушитель + Патронташ + 8x.</p>
+                <img class="guide-img" src="https://images.steamusercontent.com/ugc/9501177425827229355/FB48F4A1B99C1E71B976417EAB53124A70C890CD/" alt="Mosin сборка">
+            </div>
+        </div>
+
+        <div class="guide-section">
+            <h2>🎒 Менеджмент рюкзака: что брать, а что выкинуть?</h2>
+            <p>Многие новички набивают рюкзак патронами и аптечками, а потом дохнут, потому что не хватило места для дыма. Разбираем эталонный закуп.</p>
+            <h3>🟦 Уровень 2: «Боевой стандарт»</h3>
+            <ul>
+                <li><strong>Боекомплект:</strong> 160-180 шт. для AR + 50 шт. для DMR.</li>
+                <li><strong>Медицина:</strong> 3 аптечки, 4-5 бустов, 10 бинтов.</li>
+                <li><strong>Тактика:</strong> 3 дыма + 2 осколочные гранаты.</li>
+            </ul>
+            <h3>🟪 Уровень 3: «Полный фарш»</h3>
+            <ul>
+                <li><strong>Боекомплект:</strong> 200-220 для AR + 60-80 для DMR.</li>
+                <li><strong>Медицина:</strong> 4-5 аптечек, 6+ бустов, 1-2 большие аптечки, 10-15 бинтов.</li>
+                <li><strong>Гранаты:</strong> 4 дыма + 2 осколочные + 2 флешки.</li>
+            </ul>
+            <h3>🚗 Машина — третий рюкзак</h3>
+            <p>В багажник: канистра, ремкомплект, запасной шлем/жилет, складной щит/турель, лишний БК и хил.</p>
+            <p><strong>Почему так?</strong> В PUBG побеждает не тот, у кого 500 патронов, а тот, у кого в нужный момент нашёлся дым или граната.</p>
+        </div>
+
+        <div class="guide-section">
+            <h2>✈️ Аирдроп (AirDrop)</h2>
+            <p>Аирдроп в PUBG — это случайный сброс ящиков с снаряжением, оружием и другими ценными предметами, который осуществляет самолёт C-130 во время матча. Такие ящики могут содержать эксклюзивное для аирдропа оружие (например, AWM, M249, Mk14 EBR, OTs-14 Groza, AUG A3), прицелы, глушители, экипировку (шлем, бронежилет, рюкзак 3-го уровня, маскировочный костюм Ghillie) и расходные материалы (адреналиновый шприц, медицинский набор). Выглядит он вот так:</p>
+            <img class="guide-img" src="https://1lag.com/wp-content/uploads/2021/12/1657190296_35-pibig-info-p-fon-pabg-39.jpg" alt="Аирдроп">
+            <p>Вещи, которые в нём хранятся — это очень сильное оружие, и оно только дроповое, превосходит всё остальное. С этим лутом в дропе очень сильно повышается шанс на победу. Но когда дроп падает, большая вероятность, что на дроп кинутся ваши противники. Поэтому нужно как можно быстрее прибыть на место дропа и забрать лут, пока не прибыли ваши противники.</p>
+        </div>
+
+        <div class="guide-section">
+            <h2>💡 Базовые советы для новичков</h2>
+            <ul>
+                <li><strong>Быстрый сбор предметов:</strong> нажмите [Tab] — появится список окружающих предметов. Просто кликайте правой кнопкой мыши на нужные.</li>
+                <li><strong>Сбор с трупа:</strong> делайте это из положения лёжа — так вас сложнее заметить.</li>
+                <li><strong>Всегда закрывайте двери:</strong> открытые двери сигнализируют о присутствии врага. Закрыв за собой дверь, вы сохраняете эффект неожиданности.</li>
+                <li><strong>Следите за красными зонами:</strong> район будет бомбить. Если нет времени убежать — прячьтесь в здании. <img class="guide-img" src="https://images.steamusercontent.com/ugc/1859424227556277340/9F7F2EAC7D3B3E3969E58E9698785B1515950AEA/" alt="Красная зона"></li>
+                <li><strong>Используйте энергетики, обезболивающее и адреналин:</strong> они дают ускорение бега и улучшают прицеливание. <img class="guide-img" src="https://avatars.mds.yandex.net/i?id=07c593675bb5575b30f0f076f0bb64b9d4024d3c-5430182-images-thumbs&n=13" alt="Энергетики"></li>
+                <li><strong>Глушите двигатель машины (клавиша Z):</strong> при подъезде к кемпу машину станет не слышно, и враг не поймёт, где вы остановились.</li>
+                <li><strong>Последний совет:</strong> определитесь с целью до игры: хотите убить пару врагов для валюты — вступайте в бой. Хотите продержаться до конца — выбирайте осторожную стратегию: рано попадите в центр зоны и оставайтесь незаметным.</li>
+            </ul>
+        </div>
+    `;
+}
+
+// ---------- ПОЛНАЯ ОПТИМИЗАЦИЯ (с приглашением в Telegram и всеми настройками) ----------
+function showOptimization() {
+    document.getElementById('infoArea').innerHTML = `
+        <div class="guide-section">
+            <div style="background: #1a1a1a; border-left: 8px solid #FFD700; padding: 20px; margin-bottom: 30px; text-align: center;">
+                <h2 style="color: #FFD700; margin: 0;">✨ НОВЫЕ ПАКИ И АКТУАЛЬНЫЕ НАСТРОЙКИ ✨</h2>
+                <p style="font-size: 1.2rem; margin-top: 10px;">Ты сможешь найти в нашем Telegram-сообществе:</p>
+                <a href="https://t.me/RoomPubg26" target="_blank" class="contact-link" style="font-size: 1.3rem;">👉 @RoomPubg26 👈</a>
+                <p style="margin-top: 10px;">🔥 Ежедневные обновления, секретные фишки и лучшие конфиги!</p>
+            </div>
+
+            <h2>⚡ ПОЛНАЯ ОПТИМИЗАЦИЯ PUBG 2026</h2>
+            <p>Всё, что нужно для максимального FPS, чистого звука и мгновенной реакции — в одном гайде.</p>
+
+            <h3>🚀1. Сбрасываем лишний балласт (Чистка системы)</h3>
+            <p><strong>📂 Полная очистка кэша (Temp)</strong><br>
+            Команда: <kbd>Win + R</kbd>, вставь <code>%temp%</code> и удали всё содержимое. Фото ниже:</p>
+            <img class="guide-img" src="https://images.steamusercontent.com/ugc/17143667741137582090/56FBCF50753D9D39BCB2CC0479DA892FABD879F8/" alt="Очистка Temp">
+            <p><strong>🎬 Настройка быстродействия системы</strong><br>
+            <kbd>Win + R</kbd> → <code>systempropertiesperformance</code> → выбери «Обеспечить наилучшее быстродействие». Оставь галку «Сглаживание неровностей экранных шрифтов» (текст не расплывается).</p>
+            <img class="guide-img" src="https://images.steamusercontent.com/ugc/17514666410648568965/757133E9D9CC257E2BCD5FA1080D5D8EA5B97E17/" alt="Настройки быстродействия">
+
+            <h3>🔥2. Боевая готовность (Заставляем железо пахать)</h3>
+            <p><strong>🚀 Игровой режим Windows</strong><br>
+            Команда: <kbd>Win + R</kbd> → <code>ms-settings:gaming-gamemode</code> → Включить.</p>
+            <img class="guide-img" src="https://images.steamusercontent.com/ugc/16846578375051151428/B51DBA0E09065312762EF68A1C297DE9C948FD31/" alt="Игровой режим">
+            <p><strong>🛠 Аппаратное ускорение ГП (HAGS)</strong><br>
+            Команда: <kbd>Win + R</kbd> → <code>ms-settings:display-advancedgraphics</code> → Включить «Планирование графического процессора». Если на Win10 появились фризы — отключить.</p>
+            <img class="guide-img" src="https://images.steamusercontent.com/ugc/11442454391660219337/DA549EA1C22FD8A52394B59C693541488BF03C56/" alt="HAGS">
+            <p><strong>🔋 Максимальное электропитание</strong><br>
+            Команда: <kbd>Win + R</kbd> → <code>powercfg.cpl</code> → выбрать «Высокая производительность».</p>
+            <img class="guide-img" src="https://images.steamusercontent.com/ugc/16285807517410111447/08BD5AE320641946E48A1C267B94B8C98733587D/" alt="Электропитание">
+
+            <h3>📦3. Параметры запуска Steam — Чистим мусор и ставим "Корейку"</h3>
+            <p>Как найти: Библиотека Steam → ПКМ по PUBG → Свойства → Общие → Параметры запуска.<br>
+            <strong>Впиши эти команды:</strong></p>
+            <code style="display:block; background:#1a1a1a; padding:10px; border-radius:12px; margin:10px 0;">-high -refresh 144 -koreanrating</code>
+            <ul>
+                <li><strong>-koreanrating</strong> — зелёная кровь и трупы исчезают сразу (лучше видимость + FPS).</li>
+                <li><strong>-high</strong> — высокий приоритет процесса (убирает фризы).</li>
+                <li><strong>-refresh [число]</strong> — ставь герцовку своего монитора.</li>
+            </ul>
+            <img class="guide-img" src="https://images.steamusercontent.com/ugc/12776671844926065243/706F7B66B4916D95F7491BD9385400DBBAF7B93F/" alt="Параметры запуска">
+
+            <h3>🖥️4. Настройки экрана (Display) — Четкость и Отклик</h3>
+            <ul>
+                <li><strong>Режим экрана:</strong> ПОЛНЫЙ ЭКРАН (важно!)</li>
+                <li><strong>Яркость:</strong> 80-100 (лучше видно в тенях)</li>
+                <li><strong>Универсальный план яркости:</strong> ВКЛ</li>
+                <li><strong>Масштаб отображения (Render Scale):</strong> 100</li>
+                <li><strong>Поле зрения FPP (FOV):</strong> 90</li>
+            </ul>
+            <img class="guide-img" src="https://images.steamusercontent.com/ugc/14971051306335959455/81AF8F82C05411CDC9FEB39CB671312B85E7A22F/" alt="Настройки экрана">
+            <img class="guide-img" src="https://images.steamusercontent.com/ugc/13757139560116260285/F0A08F615FB0FA978200BFC11B209A197D1AD91D/" alt="FOV">
+
+            <h3>⚙️5. Расширенные настройки (Advanced) — FPS vs Видимость</h3>
+            <ul>
+                <li><strong>Сглаживание:</strong> СРЕДНЕЕ (золотая середина)</li>
+                <li><strong>Постобработка / Тени / Эффекты / Растительность:</strong> ОЧЕНЬ НИЗКОЕ</li>
+                <li><strong>Текстуры:</strong> ВЫСОКОЕ</li>
+                <li><strong>Дальность видимости:</strong> СРЕДНЕЕ</li>
+                <li><strong>Версия DirectX:</strong> DirectX 11 Enhanced</li>
+                <li><strong>Резкость / V-Sync / Размытие:</strong> ОТКЛЮЧИТЬ</li>
+            </ul>
+            <img class="guide-img" src="https://images.steamusercontent.com/ugc/13996948023942365058/4472E47FD06C449F4249A514FC7AD23BC970F6F9/" alt="Расширенные настройки">
+
+            <h3>🎧6. Звук — Слышим шаги раньше</h3>
+            <ul>
+                <li><strong>Общая громкость и Ход игры:</strong> 100</li>
+                <li><strong>HRTF:</strong> ВКЛЮЧИТЬ (обязательно!)</li>
+                <li><strong>Звуки оружия:</strong> ОБНОВЛЕНИЕ</li>
+                <li><strong>Музыка и Громкость эмоций:</strong> минимум</li>
+                <li><strong>Мгновенное снижение громкости:</strong> 50</li>
+            </ul>
+            <img class="guide-img" src="https://images.steamusercontent.com/ugc/15772860812347712402/35BA2D0B952578166812FF0E6694548ABBBF339D/" alt="Настройки звука">
+
+            <h3>🖱️7. Управление — Контроль отдачи и Сенса</h3>
+            <ul>
+                <li><strong>Инвертировать мышь:</strong> ОТКЛЮЧИТЬ</li>
+                <li><strong>Множитель вертикальной чувствительности:</strong> 1.5 (легче контролировать спрей)</li>
+                <li><strong>Общая чувствительность:</strong> 50</li>
+                <li><strong>Общая чувствительность для всех прицелов:</strong> ВКЛЮЧИТЬ</li>
+                <li><strong>Ускорение мыши:</strong> ВЫКЛ</li>
+            </ul>
+            <img class="guide-img" src="https://images.steamusercontent.com/ugc/11689007425246957967/FE14D3D5DAE34925B73A62AB1D219BD9120DD4ED/" alt="Чувствительность">
+
+            <h3>📦8. Игровой процесс — Интерфейс и удобство</h3>
+            <ul>
+                <li><strong>Отображение модели персонажа в инвентаре:</strong> ОТКЛЮЧИТЬ (убирает статтеры)</li>
+                <li><strong>Подсветка цели взаимодействия:</strong> ВКЛ</li>
+                <li><strong>Лимит ленты убийств:</strong> 5</li>
+                <li><strong>Динамический зум мини-карты:</strong> ВКЛ</li>
+                <li><strong>Фон компаса:</strong> ОТКЛЮЧИТЬ</li>
+                <li><strong>Эффект подсветки предметов:</strong> ПУЛЬС</li>
+                <li><strong>Детализация подсказок:</strong> ОСНОВНОЙ</li>
+            </ul>
+            <img class="guide-img" src="https://images.steamusercontent.com/ugc/11499485615920270109/2CBE2B686D84B35D9B92C60A2A58AE46467C715A/" alt="Интерфейс">
+            <img class="guide-img" src="https://images.steamusercontent.com/ugc/17215002139082233629/0EEB0450DC29816BB1A6D3C1E93C6C84E9005AEB/" alt="Подсветка предметов">
+
+            <h3>⌨️9. Клавиши (Бинды) — мгновенная реакция</h3>
+            <ul>
+                <li><strong>Прицеливание (Aim):</strong> ПУСТО (убрать задержку)</li>
+                <li><strong>Прицеливание через прицел (ADS):</strong> ПКМ</li>
+                <li><strong>Прицеливание с плеча:</strong> L-CTRL</li>
+                <li><strong>Смена прицела:</strong> Alt + ПКМ</li>
+                <li><strong>Перезарядка:</strong> R, оружие 1,2,3,4</li>
+            </ul>
+            <img class="guide-img" src="https://images.steamusercontent.com/ugc/15520866073601412625/49AFB275094671B9E9CCF4333F6F697F232C886F/" alt="Бинды прицеливания">
+
+            <h3>🏎️ Вкладка: ТРАНСПОРТ — Мгновенное пересаживание</h3>
+            <ul>
+                <li><strong>Водительское сиденье:</strong> W</li>
+                <li><strong>Пересесть на место 2 (переднее пассажирское):</strong> Q</li>
+                <li><strong>Пересесть на место 3 (сзади слева):</strong> E</li>
+                <li><strong>Пересесть на место 4 (сзади справа):</strong> C</li>
+            </ul>
+            <img class="guide-img" src="https://images.steamusercontent.com/ugc/16357363181547429772/5BA6AD3530C43B1C880F8FCE79CD1A8BDF222D07/" alt="Бинды транспорта">
+
+            <h3>⚙️10. Основной способ ввода — Секрет быстрой стрельбы</h3>
+            <ul>
+                <li><strong>Прицеливание через прицел (ADS):</strong> УДЕРЖИВАТЬ</li>
+                <li><strong>Взгляд (наклоны):</strong> УДЕРЖИВАТЬ</li>
+                <li><strong>Задержать дыхание:</strong> УДЕРЖИВАТЬ</li>
+                <li><strong>Идти / Бег / Свободный обзор:</strong> УДЕРЖИВАТЬ</li>
+                <li><strong>Присесть / Лечь / Карта:</strong> ПЕРЕКЛЮЧАТЕЛЬ</li>
+            </ul>
+            <img class="guide-img" src="https://images.steamusercontent.com/ugc/15543019882935069663/6FBF467211724A0BF71965BCF34029C6A1C8B77E/" alt="Способ ввода">
+
+            <h3>📢 Подпишись и не пропускай новые паки!</h3>
+            <p>Все свежие настройки, конфиги и секретные фишки — в Telegram:</p>
+            <a href="https://t.me/RoomPubg26" target="_blank" class="contact-link" style="font-size: 1.2rem;">👉 @RoomPubg26 👈</a>
+        </div>
+    `;
+}
+
+// Назначение обработчиков
+document.querySelectorAll('[data-map]').forEach(btn => {
+    btn.addEventListener('click', () => showMap(btn.getAttribute('data-map')));
+});
+document.getElementById('newsBtn').addEventListener('click', showNews);
+document.getElementById('guideBtn').addEventListener('click', showGuide);
+document.getElementById('optimizationBtn').addEventListener('click', showOptimization);
+</script>
+</body>
+</html>
